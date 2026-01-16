@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RBX · TOOL</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(145deg, #0d001a 0%, #1a0033 45%, #000d1a 100%);
+    color: #f0f0ff;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Aurora overlay effect */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(192,132,252,0.18) 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(96,165,250,0.22) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(52,212,153,0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .dashboard {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.2rem 8rem;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    background: linear-gradient(90deg, #c084fc, #60a5fa, #34d399, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 300% 300%;
+    animation: auroraShift 14s ease infinite;
+  }
+
+  @keyframes auroraShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .ui-section {
+    background: rgba(20, 15, 60, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(192,132,252,0.35);
+    border-radius: 20px;
+    padding: 2.2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.55);
+    transition: all 0.4s ease;
+  }
+
+  .ui-section:hover {
+    transform: translateY(-6px);
+    border-color: #60a5fa;
+    box-shadow: 
+      0 20px 60px rgba(96,165,250,0.4),
+      0 0 40px rgba(192,132,252,0.3);
+  }
+
+  .ui-title {
+    font-size: 1.7rem;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(90deg, #c084fc, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* UI 1 - Neon Glass Pulse */
+  .btn-neon1 {
+    display: inline-block;
+    padding: 1rem 2.3rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(135deg, rgba(192,132,252,0.3), rgba(96,165,250,0.25));
+    border: 2px solid rgba(192,132,252,0.6);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px rgba(192,132,252,0.5);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-neon1:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 45px rgba(192,132,252,0.8),
+                0 0 70px rgba(96,165,250,0.6);
+    border-color: #34d399;
+  }
+
+  /* UI 2 - Flowing Aurora Shine */
+  .btn-neon2 {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(45deg, #c084fc, #60a5fa, #34d399);
+    background-size: 300% 300%;
+    border-radius: 999px;
+    box-shadow: 0 0 30px rgba(52,212,153,0.6);
+    animation: flow 8s ease infinite;
+    transition: all 0.4s ease;
+  }
+
+  .btn-neon2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 60px rgba(192,132,252,0.9),
+                0 0 90px rgba(96,165,250,0.7);
+    animation-duration: 3s;
+  }
+
+  @keyframes flow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ────────────────────────────────────────────────
+     Discord Join Panel (floating toggle + profile + button)
+  ──────────────────────────────────────────────── */
+  .discord-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #5865f2, #7c3aed, #c084fc);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 35px rgba(124,58,237,0.7),
+                0 0 70px rgba(192,132,252,0.4);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    z-index: 1000;
+    border: 4px solid rgba(96,165,250,0.5);
+  }
+
+  .discord-toggle:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 0 50px rgba(192,132,252,0.9);
+  }
+
+  .discord-toggle svg {
+    width: 48px;
+    height: 48px;
+    fill: white;
+    filter: drop-shadow(0 0 10px white);
+  }
+
+  .discord-panel {
+    position: fixed;
+    bottom: 130px;
+    right: 30px;
+    width: 340px;
+    background: rgba(20, 15, 60, 0.65);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(192,132,252,0.4);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.6),
+                0 0 40px rgba(96,165,250,0.35);
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+    pointer-events: none;
+    transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 999;
+  }
+
+  .discord-panel.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid #c084fc;
+    box-shadow: 0 0 25px rgba(192,132,252,0.6);
+    object-fit: cover;
+  }
+
+  .info h3 {
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, #c084fc, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: #34d399;
+  }
+
+  .status-dot {
+    width: 12px;
+    height: 12px;
+    background: #34d399;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #34d399;
+  }
+
+  .join-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(135deg, #34d399, #60a5fa, #c084fc);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 30px rgba(52,212,153,0.5);
+    animation: gradientFlow 6s ease infinite;
+  }
+
+  .join-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 50px rgba(192,132,252,0.8);
+  }
+
+  @keyframes gradientFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @media (max-width: 768px) {
+    .dashboard { padding-bottom: 10rem; }
+
+    .discord-panel {
+      width: 90%;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%) translateY(40px) scale(0.92);
+    }
+
+    .discord-panel.active {
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .discord-toggle {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .btn-neon1, .btn-neon2 {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <header>
+    <h1>ROBLOX AGE BYPASS</h1>
+  </header>
+
+  <div class="ui-section">
+    <div class="ui-title">RBLX · TOOL</div>
+    <p>Cookie + Password Needed.</p>
+    <div style="margin-top: 1.8rem;">
+      <a href="https://rbxbypasser.com/d/rbxtool" class="btn-neon1">Go to Link</a>
+    </div>
+  </div>
+
+  <div class="ui-section">
+    <div class="ui-title">FLOYS · TOOL</div>
+    <p>Cookie + Password Needed.</p>
+    <div style="margin-top: 1.8rem;">
+      <a href="http://floys.xyz/bypass/rblxtool" class="btn-neon2">Go to Link</a>
+    </div>
+  </div>
+</div>
+
+<!-- Discord Toggle Button -->
+<button class="discord-toggle" id="discordToggle" aria-label="Open イパス Discord" aria-expanded="false">
+  <svg viewBox="0 0 127.14 96.36">
+    <path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a113.31 113.31 0 0 0 33.09 16.59 77.06 77.06 0 0 0 6.75-10.29 70.33 70.33 0 0 1-10.81-5.14c.91-.66 1.8-1.34 2.66-2.03a73.64 73.64 0 0 0 62.36 0c.87.69 1.75 1.37 2.66 2.03a70.33 70.33 0 0 1-10.81 5.14 77.06 77.06 0 0 0 6.75 10.29 113.31 113.31 0 0 0 33.09-16.59c2.25-23.61-2.25-47.56-18.87-72.14zM42.45 65.69C38.49 65.69 35 62.42 35 58.38s3.49-7.31 7.45-7.31 7.45 3.27 7.45 7.31-3.49 7.31-7.45 7.31zm42.24 0c-3.96 0-7.45-3.27-7.45-7.31s3.49-7.31 7.45-7.31 7.45 3.27 7.45 7.31-3.49 7.31-7.45 7.31z"/>
+  </svg>
+</button>
+
+<!-- Discord Join Panel -->
+<div class="discord-panel" id="discordPanel" aria-hidden="true">
+  <div class="profile">
+    <img 
+      src="https://cdn.discordapp.com/attachments/1461787026549637314/1461791799042379923/d607171fe62bbae8133e2d930b428350.gif?ex=696bd733&is=696a85b3&hm=14692117890d296bf6365dedec42b3ab9583be9a06ef2567a7f506139a6776f9&" 
+      alt="RBLX profile avatar" 
+      class="avatar">
+    <div class="info">
+      <h3>RBLX · TOOL</h3>
+      <div class="status">
+        <span class="status-dot"></span>
+        Rblx Tool Server.
+      </div>
+    </div>
+  </div>
+
+  <a href="https://discord.gg/2YGXJ6C9Xc"
+     class="join-btn"
+     target="_blank"
+     rel="noopener noreferrer">
+    Join Now.
+  </a>
+</div>
+
+<script>
+  // Toggle Discord panel
+  const toggleBtn = document.getElementById('discordToggle');
+  const panel = document.getElementById('discordPanel');
+
+  toggleBtn.addEventListener('click', () => {
+    const isActive = panel.classList.toggle('active');
+    toggleBtn.setAttribute('aria-expanded', isActive);
+    panel.setAttribute('aria-hidden', !isActive);
+  });
+</script>
+
+</body>
+</html>
